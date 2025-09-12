@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, Button, FlatList, TouchableOpacity, StyleSheet
-} from 'react-native';
+import { View, Text, TextInput, Button, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { salvarMes, carregarMes } from '../storage/useStorage';
 
 export default function EntradasScreen() {

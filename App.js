@@ -16,7 +16,7 @@ export default function App() {
         <Tab.Screen name="Resumo" component={ResumoScreen} />
         <Tab.Screen name="Entradas" component={EntradasScreen} />
         <Tab.Screen name="Saídas" component={SaidasScreen} />
-        <Tab.Screen name="Meses" component={MesesScreen} />
+     {/*<Tab.Screen name="Meses" component={MesesScreen} />*/}
       </Tab.Navigator>
     </NavigationContainer>
   );
