@@ -1,12 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  RefreshControl
-} from 'react-native';
+import { View, Text, FlatList, StyleSheet, RefreshControl } from 'react-native';
 import { listarMeses, carregarMes } from '../storage/useStorage';
+import { Container, Titulo, Card, Mes, Subtitulo, Saldo, Vazio } from './ResumeStyles';
 
 export default function ResumoScreen() {
   const [resumoMensal, setResumoMensal] = useState([]);
@@ -40,9 +35,9 @@ export default function ResumoScreen() {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>📊 Resumo Geral</Text>
-
+    <Container>
+      <Titulo>📊 Resumo Geral</Titulo>
+        
       <FlatList
         data={resumoMensal}
         keyExtractor={(item) => item.mes}
@@ -50,43 +45,34 @@ export default function ResumoScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={atualizarResumo} />
         }
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Text style={styles.mes}>{item.mes}</Text>
+          <Card>
+            <Mes>{item.mes}</Mes>
 
-            <Text style={styles.subtitulo}>💰 Entradas</Text>
+            <Subtitulo>💰 Entradas</Subtitulo>
             {item.entradas.length === 0 ? (
-              <Text style={styles.vazio}>Nenhuma entrada registrada</Text>
+              <Vazio>Nenhuma entrada registrada</Vazio>
             ) : (
               item.entradas.map((e, i) => (
                 <Text key={i}>• R$ {e.valor.toFixed(2)} - {e.descricao}</Text>
               ))
             )}
 
-            <Text style={styles.subtitulo}>💸 Saídas</Text>
+            <Subtitulo>💸 Saídas</Subtitulo>
             {item.saidas.length === 0 ? (
-              <Text style={styles.vazio}>Nenhuma saída registrada</Text>
+              <Vazio>Nenhuma saída registrada</Vazio>
             ) : (
               item.saidas.map((s, i) => (
                 <Text key={i}>• R$ -{s.valor.toFixed(2)} - {s.descricao}</Text>
               ))
             )}
 
-            <Text style={[styles.saldo, { color: item.saldo >= 0 ? 'green' : 'red' }]}>
+            <Saldo style={{ color: item.saldo >= 0 ? 'green' : 'red' }}>
               📊 Saldo: R$ {item.saldo.toFixed(2)}
-            </Text>
-          </View>
+            </Saldo>
+          </Card>
         )}
       />
-    </View>
+    </Container>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, marginTop: 40 },
-  titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
-  card: { marginBottom: 25, padding: 15, backgroundColor: '#f0f0f0', borderRadius: 8 },
-  mes: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
-  subtitulo: { fontSize: 16, fontWeight: 'bold', marginTop: 10 },
-  saldo: { marginTop: 15, fontSize: 16, fontWeight: 'bold' },
-  vazio: { fontStyle: 'italic', color: '#666' }
-});
