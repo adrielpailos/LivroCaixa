@@ -1,7 +1,7 @@
 import styled from 'styled-components/native';
 
 export const Container = styled.View`
-  flex: 1;
+  flex:;
   background-color: ${({ theme }) => theme.fundo};
 `;
 
@@ -13,7 +13,7 @@ export const Titulo = styled.Text`
 `;
 
 export const Card = styled.View`
-  background-color: ${({ theme }) => theme.card || '#fff'};
+  background-color: ${({ theme }) => theme.fundo || '#c1dad377'};
   padding: 16px;
   margin: 12px;
   border-radius: 12px;

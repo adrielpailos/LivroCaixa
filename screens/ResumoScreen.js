@@ -37,7 +37,7 @@ export default function ResumoScreen() {
   return (
     <Container>
       <Titulo>📊 Resumo Geral</Titulo>
-        
+    
       <FlatList
         data={resumoMensal}
         keyExtractor={(item) => item.mes}

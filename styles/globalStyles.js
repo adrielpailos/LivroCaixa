@@ -1,5 +1,3 @@
-import { DefaultTheme, DarkTheme } from '@react-navigation/native';
-
 export const cores = {
   fundo: '#f5f5f5',
   primaria: '#1976d2',
@@ -26,30 +24,7 @@ export const temaClaro = {
 };
 
 export const temaEscuro = {
-  fundo: '#121212',
+  fundo: '#3a3a3aff',
   texto: '#ffffff',
-  primaria: '#bb86fc',
-};
-
-export const navigationThemeClaro = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: temaClaro.fundo,
-    text: temaClaro.texto,
-    primary: temaClaro.primaria,
-    card: temaClaro.fundo,
-    border: temaClaro.primaria,
-  },
-};
-export const navigationThemeEscuro = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    background: temaEscuro.fundo,
-    text: temaEscuro.texto,
-    primary: temaEscuro.primaria,
-    card: temaEscuro.fundo,
-    border: temaEscuro.primaria,
-  },
+  primaria: '#9844ffff',
 };
