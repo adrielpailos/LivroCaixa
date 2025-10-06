@@ -1,46 +1,67 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, Button, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Button, FlatList, TouchableOpacity, StyleSheet
+} from 'react-native';
 import { salvarMes, carregarMes } from '../storage/useStorage';
 
 export default function EntradasScreen() {
   const [valor, setValor] = useState('');
   const [descricao, setDescricao] = useState('');
   const [entradas, setEntradas] = useState([]);
+  const [editandoIndex, setEditandoIndex] = useState(null); // novo estado
 
   const mesAtual = new Date().toLocaleDateString('pt-BR', {
     month: 'long',
     year: 'numeric'
   });
 
-  // Carrega os dados salvos ao abrir a tela
   useEffect(() => {
     carregarMes(mesAtual).then((dados) => {
       setEntradas(dados.entradas || []);
     });
   }, []);
 
-  // Atualiza os dados salvos
   const atualizarMes = async (novasEntradas) => {
-     const dadosExistentes = await carregarMes(mesAtual);
-     const saidasExistentes = dadosExistentes.saidas || [];
+    const dadosExistentes = await carregarMes(mesAtual);
+    const saidasExistentes = dadosExistentes.saidas || [];
 
     salvarMes(mesAtual, {
       entradas: novasEntradas,
-      saidas: saidasExistentes // Saídas ficam vazias aqui, pois são tratadas em outra tela
+      saidas: saidasExistentes
     });
   };
 
-  // Registra nova entrada
   const registrarEntrada = () => {
     if (!valor) return;
-    const novaLista = [...entradas, { valor: parseFloat(valor), descricao }];
+
+    const novaEntrada = {
+      valor: parseFloat(valor),
+      descricao
+    };
+
+    let novaLista;
+    if (editandoIndex !== null) {
+      // Atualiza entrada existente
+      novaLista = [...entradas];
+      novaLista[editandoIndex] = novaEntrada;
+      setEditandoIndex(null);
+    } else {
+      // Adiciona nova entrada
+      novaLista = [...entradas, novaEntrada];
+    }
+
     setEntradas(novaLista);
     setValor('');
     setDescricao('');
     atualizarMes(novaLista);
   };
 
-  // Botões rápidos
+  const editarEntrada = (index) => {
+    const entradaSelecionada = entradas[index];
+    setValor(entradaSelecionada.valor.toString());
+    setDescricao(entradaSelecionada.descricao);
+    setEditandoIndex(index);
+  };
+
   const preencherDescricao = (texto) => setDescricao(texto);
 
   const totalEntradas = entradas.reduce((acc, item) => acc + item.valor, 0);
@@ -63,12 +84,19 @@ export default function EntradasScreen() {
         onChangeText={setDescricao}
       />
 
-      <Button title="Registrar Entrada" onPress={registrarEntrada} />
+      <Button
+        title={editandoIndex !== null ? 'Salvar Edição' : 'Registrar Entrada'}
+        onPress={registrarEntrada}
+      />
 
       <Text style={styles.subtitulo}>Botões Rápidos</Text>
       <View style={styles.atalhos}>
         {['Bazar', 'Doação', 'Venda'].map((label) => (
-          <TouchableOpacity key={label} onPress={() => preencherDescricao(label)} style={styles.botao}>
+          <TouchableOpacity
+            key={label}
+            onPress={() => preencherDescricao(label)}
+            style={styles.botao}
+          >
             <Text>{label}</Text>
           </TouchableOpacity>
         ))}
@@ -78,8 +106,13 @@ export default function EntradasScreen() {
       <FlatList
         data={entradas}
         keyExtractor={(_, i) => i.toString()}
-        renderItem={({ item }) => (
-          <Text>R$ {item.valor.toFixed(2)} - {item.descricao}</Text>
+        renderItem={({ item, index }) => (
+          <View style={styles.entradaItem}>
+            <Text>R$ {item.valor.toFixed(2)} - {item.descricao}</Text>
+            <TouchableOpacity onPress={() => editarEntrada(index)} style={styles.editarBotao}>
+              <Text style={{ color: 'blue' }}>✏️</Text>
+            </TouchableOpacity>
+          </View>
         )}
       />
 
@@ -95,5 +128,14 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, padding: 10, marginVertical: 5 },
   atalhos: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: 10 },
   botao: { backgroundColor: '#ddd', padding: 10, borderRadius: 5 },
+  entradaItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginVertical: 5
+  },
+  editarBotao: {
+    padding: 5
+  },
   resumo: { marginTop: 20, fontSize: 16, color: 'green' }
 });
